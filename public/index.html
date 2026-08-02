@@ -3,18 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Gemini AI Chatbot</title>
+  <title>Jelajah Nusantara - Travel Assistant</title>
+  
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-  <div class="container">
-    <h1>Gemini AI Chatbot</h1>
-    <div id="chat-box" class="chat-box"></div>
+  <!-- Animated Background -->
+  <div class="bg-gradient"></div>
+  <div class="bg-images">
+    <img src="images/pexels-andi-saiful-sidik-2160410058-38236759.jpg" class="bg-img img-1" alt="Bg 1" />
+    <img src="images/pexels-arthousestudio-4579058.jpg" class="bg-img img-2" alt="Bg 2" />
+    <img src="images/pexels-bayusamudro-7711097.jpg" class="bg-img img-3" alt="Bg 3" />
+    <img src="images/pexels-daneswara-eka-2157956675-38262907.jpg" class="bg-img img-4" alt="Bg 4" />
+    <img src="images/pexels-dedy-rahmat-2147944902-32387761.jpg" class="bg-img img-5" alt="Bg 5" />
+    <img src="images/pexels-imageriesnap-12400536.jpg" class="bg-img img-6" alt="Bg 6" />
+    <img src="images/pexels-pixabay-533931.jpg" class="bg-img img-7" alt="Bg 7" />
+    <img src="images/pexels-rahmatun-berlian-tanjung-504259893-24847624.jpg" class="bg-img img-8" alt="Bg 8" />
+    <img src="images/pexels-roselene-de-koning-791440941-20838758.jpg" class="bg-img img-9" alt="Bg 9" />
+    <img src="images/pexels-tomfisk-4610202.jpg" class="bg-img img-10" alt="Bg 10" />
+  </div>
+  
+  <div class="container glass-panel">
+    <div class="header">
+      <h1>Jelajah Nusantara</h1>
+      <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+        <!-- Default to Sun icon (for switching to light mode from default dark mode) -->
+        <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="chat-box" class="chat-box custom-scrollbar"></div>
     <form id="chat-form">
       <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off" required />
-      <button type="submit">Send</button>
+      <button type="submit" aria-label="Send Message">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-send">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
     </form>
   </div>
+
   <script src="script.js"></script>
 </body>
 </html>

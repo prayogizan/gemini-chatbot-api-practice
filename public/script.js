@@ -49,7 +49,11 @@ form.addEventListener('submit', async function (e) {
       const aiMessage = data.result;
       
       // 6. Update the "Thinking..." message with the actual AI response
-      thinkingElement.textContent = aiMessage;
+      if (typeof marked !== 'undefined') {
+        thinkingElement.innerHTML = marked.parse(aiMessage);
+      } else {
+        thinkingElement.textContent = aiMessage;
+      }
       
       // 7. Save the AI's response to the conversation history
       conversation.push({ role: 'model', text: aiMessage });
@@ -67,7 +71,13 @@ form.addEventListener('submit', async function (e) {
 function appendMessage(sender, text) {
   const msg = document.createElement('div');
   msg.classList.add('message', sender);
-  msg.textContent = text;
+  
+  if (typeof marked !== 'undefined' && sender === 'model' && text !== 'Thinking...') {
+    msg.innerHTML = marked.parse(text);
+  } else {
+    msg.textContent = text;
+  }
+  
   chatBox.appendChild(msg);
   chatBox.scrollTop = chatBox.scrollHeight;
   return msg;

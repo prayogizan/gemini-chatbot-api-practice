@@ -300,3 +300,58 @@ button svg {
 button:hover svg {
   transform: translate(2px, -2px);
 }
+
+/* =========================================
+   Markdown Styles within Chat Bubbles
+   ========================================= */
+.message.model p {
+  margin: 0 0 10px 0;
+}
+.message.model p:last-child {
+  margin-bottom: 0;
+}
+.message.model pre {
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 10px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: monospace;
+  margin: 10px 0;
+}
+.message.model code {
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+.message.model pre code {
+  background-color: transparent;
+  padding: 0;
+}
+.message.model ul, .message.model ol {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+.message.model h1, .message.model h2, .message.model h3, 
+.message.model h4, .message.model h5, .message.model h6 {
+  margin: 15px 0 10px 0;
+  font-weight: 600;
+}
+.message.model h1:first-child, .message.model h2:first-child, 
+.message.model h3:first-child, .message.model h4:first-child, 
+.message.model h5:first-child, .message.model h6:first-child {
+  margin-top: 0;
+}
+.message.model a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.light-theme .message.model pre {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+.light-theme .message.model code {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+.light-theme .message.model a {
+  color: var(--color-secondary);
+}

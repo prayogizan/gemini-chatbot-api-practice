@@ -1,77 +1,302 @@
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f0f2f5;
-  margin: 0;
-  padding: 0;
+/* =========================================
+   Base Styles & Typography
+   ========================================= */
+:root {
+  /* Core Colors (Dark Theme Default) */
+  --app-bg: #121212;
+  --color-primary: #8a2be2;
+  --color-secondary: #4169e1;
+  --color-accent: #ff007f;
+  --color-bg-end: #0f0c29;
+  
+  /* Text & Surface */
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: rgba(0, 0, 0, 0.25);
+  
+  /* Bubbles & Inputs */
+  --bubble-user-start: rgba(255,0,127,0.7);
+  --bubble-user-end: rgba(138,43,226,0.7);
+  --bubble-model: rgba(255, 255, 255, 0.15);
+  --input-bg: rgba(255, 255, 255, 0.1);
 }
 
-.container {
+body.light-theme {
+  /* Core Colors (Light Theme) */
+  --app-bg: #f5f7fa;
+  --color-primary: #8fd3f4;
+  --color-secondary: #84fab0;
+  --color-accent: #fccb90;
+  --color-bg-end: #e0c3fc;
+  
+  /* Text & Surface */
+  --text-main: #2d3748;
+  --text-muted: rgba(0, 0, 0, 0.6);
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shadow: rgba(0, 0, 0, 0.1);
+  
+  /* Bubbles & Inputs */
+  --bubble-user-start: rgba(255,143,171,0.8);
+  --bubble-user-end: rgba(162,194,225,0.8);
+  --bubble-model: rgba(255, 255, 255, 0.6);
+  --input-bg: rgba(255, 255, 255, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+/* =========================================
+   Theme Background
+   ========================================= */
+.bg-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--app-bg);
+  transition: background-color 0.5s ease;
+  z-index: -1;
+}
+
+/* =========================================
+   Animated Image Background
+   ========================================= */
+.bg-images {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none; /* Don't interfere with clicks */
+}
+
+.bg-img {
+  position: absolute;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  opacity: 0;
+  animation: popupImage 12s infinite;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  /* Added a bit of blur/darken so chat remains legible, but not too much */
+  filter: brightness(0.85);
+}
+
+@keyframes popupImage {
+  0% { opacity: 0; transform: scale(0.5) translateY(50px); }
+  20% { opacity: 0.8; transform: scale(1) translateY(0); }
+  80% { opacity: 0.8; transform: scale(1.05) translateY(-20px); }
+  100% { opacity: 0; transform: scale(0.9) translateY(-40px); }
+}
+
+/* Staggering and positioning (Massive collage effect) */
+.img-1 { top: -5%; left: -5%; animation-delay: 0s; width: 40vw; height: 45vh; }
+.img-2 { top: 55%; left: 60%; animation-delay: 2s; width: 45vw; height: 50vh; }
+.img-3 { top: 5%; left: 55%; animation-delay: 4s; width: 40vw; height: 60vh; }
+.img-4 { top: 60%; left: -10%; animation-delay: 6s; width: 50vw; height: 45vh; }
+.img-5 { top: 30%; left: 30%; animation-delay: 8s; width: 45vw; height: 45vh; }
+.img-6 { top: 40%; left: -5%; animation-delay: 1s; width: 35vw; height: 55vh; }
+.img-7 { top: -10%; left: 30%; animation-delay: 3s; width: 40vw; height: 50vh; }
+.img-8 { top: 50%; left: 20%; animation-delay: 5s; width: 55vw; height: 40vh; }
+.img-9 { top: -5%; left: 65%; animation-delay: 7s; width: 45vw; height: 40vh; }
+.img-10 { top: 30%; left: 65%; animation-delay: 9s; width: 40vw; height: 65vh; }
+
+/* =========================================
+   Glassmorphism Container
+   ========================================= */
+.container.glass-panel {
+  width: 100%;
   max-width: 600px;
-  margin: 40px auto;
-  background: #fff;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  height: 85vh;
+  max-height: 800px;
+  margin: 0 20px;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  border-radius: 24px;
+  
+  /* The Glass Effect */
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 var(--glass-shadow);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
 }
 
 h1 {
-  text-align: center;
+  margin: 0;
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.theme-btn {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 50%;
+}
+
+
+/* =========================================
+   Chat Area & Custom Scrollbar
+   ========================================= */
+.chat-box {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
   margin-bottom: 20px;
 }
 
-.chat-box {
-  height: 400px;
-  overflow-y: auto;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  background-color: #fafafa;
-  margin-bottom: 10px;
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
 }
 
+/* =========================================
+   Chat Bubbles
+   ========================================= */
 .message {
-  margin: 8px 0;
-  padding: 8px 12px;
-  border-radius: 20px;
+  padding: 12px 18px;
+  border-radius: 18px;
   max-width: 80%;
-  display: inline-block;
+  line-height: 1.5;
+  font-size: 1rem;
+  font-weight: 300;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  transform-origin: bottom right;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .message.user {
-  background-color: #d1e7ff;
-  float: right;
-  text-align: right;
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--bubble-user-start), var(--bubble-user-end));
+  border-bottom-right-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  color: #fff; /* Always white text for user bubble due to vibrant gradient */
 }
 
-.message.bot {
-  background-color: #dff6dd;
-  float: left;
-  text-align: left;
+.message.model {
+  align-self: flex-start;
+  transform-origin: bottom left;
+  background: var(--bubble-model);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
+/* =========================================
+   Input Form
+   ========================================= */
 form {
   display: flex;
-  gap: 10px;
+  gap: 12px;
+  align-items: center;
 }
 
 input[type="text"] {
   flex: 1;
-  padding: 10px;
-  border-radius: 20px;
-  border: 1px solid #ccc;
-  font-size: 16px;
+  padding: 15px 20px;
+  border-radius: 30px;
+  border: 1px solid var(--glass-border);
+  background: var(--input-bg);
+  color: var(--text-main);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+input[type="text"]::placeholder {
+  color: var(--text-muted);
+}
+
+input[type="text"]:focus {
+  background: var(--glass-bg);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
 }
 
 button {
-  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  width: 50px;
+  height: 50px;
   border: none;
-  background-color: #0d6efd;
-  color: white;
-  border-radius: 20px;
-  font-size: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+  backdrop-filter: blur(10px);
+  color: #fff;
   cursor: pointer;
+  border: 1px solid var(--glass-border);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
 button:hover {
-  background-color: #0b5ed7;
+  background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+button:active {
+  transform: translateY(1px) scale(0.95);
+}
+
+button svg {
+  transition: transform 0.3s ease;
+}
+
+button:hover svg {
+  transform: translate(2px, -2px);
 }
